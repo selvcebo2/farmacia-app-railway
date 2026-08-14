@@ -17,20 +17,20 @@ const Ventas = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Ventas</h1>
-          <p className="text-gray-600 mt-1">Registro de ventas realizadas</p>
+          <h1 className="text-3xl font-bold text-primary-900">Ventas</h1>
+          <p className="text-primary-800 mt-1">Registro de ventas realizadas</p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={fetchVentas}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition flex items-center"
+            className="px-4 py-2 border border-primary-200 rounded-lg hover:bg-primary-50 transition flex items-center text-primary-700"
           >
             <RefreshCw size={20} className="mr-2" />
             Actualizar
           </button>
           <button
             onClick={() => setShowForm(true)}
-            className="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+            className="flex items-center px-4 py-2 bg-farmacia-green text-white rounded-lg hover:bg-primary-700 transition"
           >
             <Plus size={20} className="mr-2" />
             Nueva Venta
@@ -40,7 +40,7 @@ const Ventas = () => {
 
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
         </div>
       ) : (
         <VentaTable ventas={ventas} getVentaDetalle={getVentaDetalle} />

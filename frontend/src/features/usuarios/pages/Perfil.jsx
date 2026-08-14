@@ -26,22 +26,22 @@ const Perfil = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
   }
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-        <div className="bg-gradient-to-r from-blue-500 to-indigo-600 px-6 py-8">
+      <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-primary-100">
+        <div className="bg-gradient-to-r from-primary-600 to-primary-700 px-6 py-8">
           <div className="flex items-center">
             <div className="bg-white rounded-full p-3">
-              <User className="h-12 w-12 text-blue-600" />
+              <User className="h-12 w-12 text-primary-600" />
             </div>
             <div className="ml-4">
               <h1 className="text-2xl font-bold text-white">{perfil?.nombre}</h1>
-              <p className="text-blue-100">Mi Perfil</p>
+              <p className="text-primary-100">Mi Perfil</p>
             </div>
           </div>
         </div>
@@ -49,29 +49,29 @@ const Perfil = () => {
         <div className="p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex items-center space-x-3">
-              <User className="h-5 w-5 text-gray-400" />
+              <User className="h-5 w-5 text-primary-500" />
               <div>
-                <p className="text-sm text-gray-500">Nombre</p>
-                <p className="font-medium">{perfil?.nombre}</p>
+                <p className="text-sm text-primary-700">Nombre</p>
+                <p className="font-medium text-primary-900">{perfil?.nombre}</p>
               </div>
             </div>
 
             <div className="flex items-center space-x-3">
-              <Mail className="h-5 w-5 text-gray-400" />
+              <Mail className="h-5 w-5 text-primary-500" />
               <div>
-                <p className="text-sm text-gray-500">Email</p>
-                <p className="font-medium">{perfil?.email}</p>
+                <p className="text-sm text-primary-700">Email</p>
+                <p className="font-medium text-primary-900">{perfil?.email}</p>
               </div>
             </div>
 
             <div className="flex items-center space-x-3">
-              <Shield className="h-5 w-5 text-gray-400" />
+              <Shield className="h-5 w-5 text-primary-500" />
               <div>
-                <p className="text-sm text-gray-500">Rol</p>
+                <p className="text-sm text-primary-700">Rol</p>
                 <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
                   perfil?.rol === 'admin' 
-                    ? 'bg-purple-100 text-purple-800' 
-                    : 'bg-gray-100 text-gray-800'
+                    ? 'bg-primary-100 text-primary-800' 
+                    : 'bg-primary-50 text-primary-800'
                 }`}>
                   {perfil?.rol === 'admin' ? 'Administrador' : 'Usuario'}
                 </span>
@@ -79,9 +79,9 @@ const Perfil = () => {
             </div>
 
             <div className="flex items-center space-x-3">
-              <Calendar className="h-5 w-5 text-gray-400" />
+              <Calendar className="h-5 w-5 text-primary-500" />
               <div>
-                <p className="text-sm text-gray-500">Miembro desde</p>
+                <p className="text-sm text-primary-700">Miembro desde</p>
                 <p className="font-medium">
                   {perfil?.created_at 
                     ? new Date(perfil.created_at).toLocaleDateString('es-ES', {
@@ -95,22 +95,22 @@ const Perfil = () => {
             </div>
           </div>
 
-          <div className="border-t pt-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Estadísticas</h3>
+          <div className="border-t border-primary-100 pt-6">
+            <h3 className="text-lg font-semibold text-primary-900 mb-4">Estadísticas</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              <div className="bg-blue-50 p-4 rounded-lg">
-                <p className="text-sm text-blue-600">Rol</p>
-                <p className="text-lg font-bold text-blue-900">
+              <div className="bg-primary-50 p-4 rounded-lg border border-primary-100">
+                <p className="text-sm text-primary-700">Rol</p>
+                <p className="text-lg font-bold text-primary-900">
                   {perfil?.rol === 'admin' ? 'Administrador' : 'Usuario'}
                 </p>
               </div>
-              <div className="bg-green-50 p-4 rounded-lg">
-                <p className="text-sm text-green-600">ID de Usuario</p>
-                <p className="text-lg font-bold text-green-900">#{perfil?.id}</p>
+              <div className="bg-farmacia-green/10 p-4 rounded-lg border border-farmacia-green/20">
+                <p className="text-sm text-farmacia-green">ID de Usuario</p>
+                <p className="text-lg font-bold text-primary-900">#{perfil?.id}</p>
               </div>
-              <div className="bg-purple-50 p-4 rounded-lg">
-                <p className="text-sm text-purple-600">Estado</p>
-                <p className="text-lg font-bold text-purple-900">Activo</p>
+              <div className="bg-primary-100 p-4 rounded-lg border border-primary-200">
+                <p className="text-sm text-primary-700">Estado</p>
+                <p className="text-lg font-bold text-primary-900">Activo</p>
               </div>
             </div>
           </div>

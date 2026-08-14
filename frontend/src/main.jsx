@@ -10,30 +10,30 @@ const toastConfig = {
   position: 'top-right',
   duration: 4000,
   style: {
-    background: '#363636',
+    background: '#2f7d5c',
     color: '#fff',
     padding: '16px',
     borderRadius: '8px',
-    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+    boxShadow: '0 10px 20px rgba(47, 125, 92, 0.15)',
   },
   success: {
     duration: 3000,
     iconTheme: {
-      primary: '#4ade80',
+      primary: '#2f7d5c',
       secondary: '#fff',
     },
   },
   error: {
     duration: 4000,
     iconTheme: {
-      primary: '#ef4444',
+      primary: '#c65b46',
       secondary: '#fff',
     },
   },
   loading: {
     duration: 2000,
     iconTheme: {
-      primary: '#3b82f6',
+      primary: '#a9621f',
       secondary: '#fff',
     },
   },
