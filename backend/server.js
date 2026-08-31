@@ -223,14 +223,17 @@ app.use((err, req, res, next) => {
 // ============================================
 
 if (require.main === module) {
-  app.listen(PORT, () => {
+  // Railway (y la mayoría de PaaS) necesitan que el proceso escuche
+  // explícitamente en 0.0.0.0; sin el host, algunos entornos resuelven
+  // el bind por defecto de forma que el proxy externo no puede alcanzarlo.
+  app.listen(PORT, '0.0.0.0', () => {
     console.log('');
     console.log('==========================================');
     console.log('        FARMACIA API');
     console.log('==========================================');
-    console.log(`🚀 Servidor: http://localhost:${PORT}`);
+    console.log(`🚀 Servidor: http://0.0.0.0:${PORT}`);
     console.log(`📊 Ambiente: ${NODE_ENV}`);
-    console.log(`❤️  Health:   http://localhost:${PORT}/health`);
+    console.log(`❤️  Health:   http://0.0.0.0:${PORT}/health`);
     console.log('==========================================');
     console.log('');
   });
