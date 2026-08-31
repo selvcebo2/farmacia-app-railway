@@ -3,14 +3,34 @@ const path = require('path');
 const { Client } = require('pg');
 require('dotenv').config();
 
-const getPgConfig = (databaseOverride) => ({
-  host: process.env.PGHOST || 'localhost',
-  port: Number(process.env.PGPORT) || 5432,
-  user: process.env.PGUSER || 'postgres',
-  password: process.env.PGPASSWORD || '',
-  database: databaseOverride || process.env.PGDATABASE || 'farmacia_db',
-  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
-});
+const getConnectionString = () =>
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.POSTGRES_PUBLIC_URL ||
+  process.env.DB_URL;
+
+const getPgConfig = (databaseOverride) => {
+  const connectionString = getConnectionString();
+
+  // Si hay DATABASE_URL (Railway, Render, etc.) y no se pidió una base
+  // distinta (p. ej. "postgres" para crear la BD), usamos esa cadena
+  // directamente en vez de reconstruirla con variables PG* sueltas.
+  if (connectionString && !databaseOverride) {
+    return {
+      connectionString,
+      ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    };
+  }
+
+  return {
+    host: process.env.PGHOST || 'localhost',
+    port: Number(process.env.PGPORT) || 5432,
+    user: process.env.PGUSER || 'postgres',
+    password: process.env.PGPASSWORD || '',
+    database: databaseOverride || process.env.PGDATABASE || 'farmacia_db',
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+  };
+};
 
 const splitSqlStatements = (sql) => {
   const sanitizedSql = sql
@@ -79,14 +99,19 @@ const ensureDatabaseExists = async (database) => {
 };
 
 const applySchema = async () => {
+  const connectionString = getConnectionString();
   const database = process.env.PGDATABASE || 'farmacia_db';
   const sqlPath = path.join(__dirname, '..', 'database.sql');
   const sql = fs.readFileSync(sqlPath, 'utf8');
   const statements = splitSqlStatements(sql);
 
-  await ensureDatabaseExists(database);
+  // Con DATABASE_URL (Railway) la base ya existe y la cadena apunta
+  // directamente a ella: no hace falta (ni se puede) crearla a mano.
+  if (!connectionString) {
+    await ensureDatabaseExists(database);
+  }
 
-  const client = new Client(getPgConfig(database));
+  const client = new Client(getPgConfig(connectionString ? undefined : database));
   await client.connect();
 
   try {
